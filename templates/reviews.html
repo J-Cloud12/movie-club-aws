@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Club Reviews</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Movie Club Reviews</h1>
+
+    <form action="/reviews" method="POST">
+        <input type="text" name="name" placeholder="Your name" required>
+        <textarea name="comment" placeholder="Write your review" required></textarea>
+        <button type="submit">Submit Review</button>
+    </form>
+
+    <h2>Reviews</h2>
+
+    {% for review in reviews %}
+    <div class="card">
+        <p><strong>{{ review.name }}</strong></p>
+        <p>{{ review.comment }}</p>
+    </div>
+    {% endfor %}
+
+    <a href="/">Back to Events</a>
+</body>
+</html>

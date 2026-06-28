@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Club</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Movie Club Events</h1>
+    <p>A small movie club event platform running on AWS private infrastructure.</p>
+
+    <h2>Upcoming Events</h2>
+
+    {% for event in events %}
+    <div class="card">
+        <h3>{{ event.title }}</h3>
+        <p><strong>Movie:</strong> {{ event.movie }}</p>
+        <p><strong>Date:</strong> {{ event.date }}</p>
+        <p><strong>Location:</strong> {{ event.location }}</p>
+        <p>{{ event.description }}</p>
+
+        <form action="/register" method="POST">
+            <input type="hidden" name="event_id" value="{{ event.id }}">
+            <input type="text" name="name" placeholder="Your name" required>
+            <input type="email" name="email" placeholder="Your email" required>
+            <button type="submit">Join Event</button>
+        </form>
+    </div>
+    {% endfor %}
+
+    <a href="/reviews">Write a Review</a>
+</body>
+</html>
